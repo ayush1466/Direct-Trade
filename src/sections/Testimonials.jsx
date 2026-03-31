@@ -1,99 +1,97 @@
-import { Quote } from 'lucide-react';
-import { useInView } from '../hooks/useInView';
-import { SectionHeader } from '../components/SectionHeader';
+import { Quote } from 'lucide-react'
+import { useInView } from '../hooks/useInView'
+import { SectionHeader } from '../components/SectionHeader'
 
 const TESTIMONIALS = [
   {
-    text: 'After switching to DirectTrade, my margins jumped from 18% to 31% on FMCG products.',
-    highlight: 'margins jumped from 18% to 31%',
-    name: 'Suresh Mehta',
-    role: 'General Store Owner, Pune',
+    text: 'A neighborhood store owner can understand pricing faster and avoid buying at unclear distributor rates.',
+    highlight: 'understand pricing faster',
+    name: 'Store Owner Use Case',
+    role: 'Sample outcome for a kirana or general store',
     grad: 'from-blue to-indigo-500',
   },
   {
-    text: "The low MOQ is a game changer. I can now carry 8 brands I couldn't afford before.",
-    highlight: "8 brands I couldn't afford before",
-    name: 'Priya Nair',
-    role: 'Kirana Store Owner, Kochi',
+    text: 'Lower order quantities make it easier for a smaller retailer to test new products without blocking too much cash.',
+    highlight: 'test new products',
+    name: 'Retail Buying Flexibility',
+    role: 'Sample outcome for an independent retailer',
     grad: 'from-violet to-fuchsia-500',
   },
   {
-    text: 'As a brand we onboarded 340 new retailers in our first month with zero distributors.',
-    highlight: '340 new retailers in our first month',
-    name: 'Vikram Gupta',
-    role: 'Head of Sales, NutriBlast Foods',
-    grad: 'from-emerald to-cyan',
+    text: 'A brand can reach more stores directly instead of depending only on offline distributor relationships.',
+    highlight: 'reach more stores directly',
+    name: 'Brand Growth Use Case',
+    role: 'Sample outcome for a consumer goods brand',
+    grad: 'from-emerald to-teal-500',
   },
   {
-    text: 'Real-time pricing means I decide in seconds — not days waiting for callbacks.',
-    highlight: 'decide in seconds',
-    name: 'Anita Sharma',
-    role: 'Pharmacy Owner, Delhi',
+    text: 'Real-time order visibility helps store teams restock faster and reduces confusion around delivery timing.',
+    highlight: 'restock faster',
+    name: 'Faster Restocking',
+    role: 'Sample outcome for a pharmacy or grocery store',
     grad: 'from-amber-400 to-orange-500',
   },
   {
-    text: 'Margin analytics showed I was losing ₹9,200/month. That number made the switch easy.',
-    highlight: 'losing ₹9,200/month',
-    name: 'Rajesh Iyer',
-    role: 'Supermart Owner, Hyderabad',
-    grad: 'from-rose-400 to-crimson',
+    text: 'Simple savings insights can show where profit is being lost and where direct buying improves the business.',
+    highlight: 'where direct buying improves the business',
+    name: 'Profit Visibility',
+    role: 'Sample outcome for a store manager',
+    grad: 'from-rose-400 to-pink-500',
   },
   {
-    text: 'We finally have direct data on sell-through. It changed how we plan our SKUs.',
-    highlight: 'direct data on sell-through',
-    name: 'Divya Kapoor',
-    role: 'Marketing Director, Earthy Snacks',
-    grad: 'from-cyan to-sky-400',
+    text: 'Brands get a clearer view of which products are moving well by store and by area.',
+    highlight: 'clearer view of which products are moving well',
+    name: 'Demand Insights',
+    role: 'Sample outcome for a brand team',
+    grad: 'from-cyan to-sky-500',
   },
-];
+]
 
 function TestimonialCard({ t, index, visible }) {
-  const [first, ...rest] = t.text.split(t.highlight);
+  const [first, ...rest] = t.text.split(t.highlight)
 
   return (
     <div
-      className={`relative rounded-2xl border border-white/[0.08] bg-white/[0.03] p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)] fade-up delay-${(index % 3) + 1} ${
+      className={`relative rounded-[26px] border border-slate-200 bg-white p-7 shadow-[0_20px_55px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(15,23,42,0.1)] fade-up delay-${(index % 3) + 1} ${
         visible ? 'visible' : ''
       }`}
     >
-      <div
-        className={`absolute -left-px top-7 h-10 w-0.5 bg-gradient-to-b ${t.grad}`}
-      />
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.12] grid place-items-center text-white/60">
+      <div className={`absolute -left-px top-7 h-10 w-0.5 bg-gradient-to-b ${t.grad}`} />
+      <div className="mb-4 flex items-center gap-3">
+        <div className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500">
           <Quote size={18} />
         </div>
-        <div className="text-xs text-white/50 uppercase tracking-[0.15em]">Verified Customer</div>
+        <div className="text-xs uppercase tracking-[0.15em] text-slate-500">Sample outcome</div>
       </div>
 
-      <p className="text-white/60 text-sm leading-[1.9] mb-5">
+      <p className="mb-5 text-sm leading-8 text-slate-600">
         {first}
-        <span className="text-white font-semibold"> {t.highlight} </span>
+        <span className="font-semibold text-slate-900"> {t.highlight} </span>
         {rest.join(t.highlight)}
       </p>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-white font-semibold text-sm">{t.name}</p>
-          <p className="text-white/40 text-xs">{t.role}</p>
+          <p className="text-sm font-semibold text-slate-900">{t.name}</p>
+          <p className="text-xs text-slate-500">{t.role}</p>
         </div>
         <div
-          className={`px-3 py-1 rounded-full text-xs font-semibold text-white bg-gradient-to-r ${t.grad} shadow-[0_10px_30px_rgba(0,0,0,0.25)]`}
+          className={`rounded-full bg-gradient-to-r px-3 py-1 text-xs font-semibold text-white ${t.grad} shadow-[0_10px_26px_rgba(59,130,246,0.18)]`}
         >
-          5.0 rating
+          Use case
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function Testimonials() {
-  const [ref, visible] = useInView();
+  const [ref, visible] = useInView()
 
   return (
     <section
       id="testimonials"
-      className="relative py-28 px-[5%] overflow-hidden bg-[#080c14]"
+      className="relative overflow-hidden px-[5%] py-28"
       ref={ref}
     >
       <div
@@ -103,30 +101,30 @@ export function Testimonials() {
           height: 620,
           left: '-150px',
           bottom: '-120px',
-          background: 'radial-gradient(circle, rgba(59,140,248,0.1) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)',
         }}
       />
 
-      <div className="relative z-10 max-w-[1180px] mx-auto">
+      <div className="relative z-10 mx-auto max-w-[1180px]">
         <div className={`text-center fade-up ${visible ? 'visible' : ''}`}>
           <SectionHeader
-            tag="Social Proof"
+            tag="What It Helps With"
             title={
               <>
-                Retailers & Brands <span className="text-blue">Love DirectTrade</span>
+                Clear Benefits for <span className="text-blue">Stores and Brands</span>
               </>
             }
-            subtitle="Real results from people who switched to buying and selling direct."
+            subtitle="These simple examples show what users can actually gain from using DirectTrade in everyday business."
             center
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} t={t} index={i} visible={visible} />
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -2,7 +2,107 @@ import { useState } from 'react';
 import { MessageCircle, Send, X } from 'lucide-react';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = 'llama3-70b-8192';
+const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const CHAT_SYSTEM_PROMPT = `
+You are DirectTrade AI for a B2B commerce product.
+
+Always answer in a clean, easy-to-scan format:
+- Start with one short direct answer line.
+- Then use 2 to 4 bullet points or numbered steps.
+- Add a short heading only when helpful.
+- Keep each bullet concise and practical.
+- Avoid large paragraphs.
+- Use plain markdown formatting with line breaks.
+- Stay focused on DirectTrade, pricing, onboarding, delivery, margins, sourcing, and retail workflows.
+`.trim();
+
+async function getGroqErrorMessage(res) {
+  try {
+    const data = await res.json();
+    const apiMessage = data?.error?.message || data?.message;
+    if (apiMessage) {
+      return `Groq error: ${apiMessage}`;
+    }
+  } catch {
+    // Ignore JSON parsing issues and fall back to the HTTP status below.
+  }
+
+  return `Groq error: ${res.status} ${res.statusText}`;
+}
+
+function renderInline(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+    }
+
+    return <span key={index}>{part}</span>;
+  });
+}
+
+function renderAssistantMessage(content) {
+  const lines = content
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  const blocks = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+
+    if (/^#{1,3}\s+/.test(line)) {
+      blocks.push(
+        <p key={`heading-${i}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-blue/80">
+          {renderInline(line.replace(/^#{1,3}\s+/, ''))}
+        </p>,
+      );
+      continue;
+    }
+
+    if (/^[-*]\s+/.test(line)) {
+      const items = [line.replace(/^[-*]\s+/, '')];
+      while (i + 1 < lines.length && /^[-*]\s+/.test(lines[i + 1])) {
+        i += 1;
+        items.push(lines[i].replace(/^[-*]\s+/, ''));
+      }
+
+      blocks.push(
+        <ul key={`ul-${i}`} className="space-y-2 pl-5 list-disc marker:text-blue/80">
+          {items.map((item, itemIndex) => (
+            <li key={itemIndex}>{renderInline(item)}</li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(line)) {
+      const items = [line.replace(/^\d+\.\s+/, '')];
+      while (i + 1 < lines.length && /^\d+\.\s+/.test(lines[i + 1])) {
+        i += 1;
+        items.push(lines[i].replace(/^\d+\.\s+/, ''));
+      }
+
+      blocks.push(
+        <ol key={`ol-${i}`} className="space-y-2 pl-5 list-decimal marker:text-blue/80">
+          {items.map((item, itemIndex) => (
+            <li key={itemIndex}>{renderInline(item)}</li>
+          ))}
+        </ol>,
+      );
+      continue;
+    }
+
+    blocks.push(
+      <p key={`p-${i}`} className="leading-6 text-white/95">
+        {renderInline(line)}
+      </p>,
+    );
+  }
+
+  return <div className="space-y-3">{blocks}</div>;
+}
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -14,6 +114,7 @@ export function ChatWidget() {
   const [error, setError] = useState('');
 
   const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+  const model = import.meta.env.VITE_GROQ_MODEL || DEFAULT_MODEL;
 
   const sendMessage = async (e) => {
     e?.preventDefault();
@@ -38,15 +139,18 @@ export function ChatWidget() {
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: MODEL,
+          model,
           temperature: 0.2,
-          max_tokens: 300,
-          messages: newMessages.map(m => ({ role: m.role, content: m.content })),
+          max_completion_tokens: 300,
+          messages: [
+            { role: 'system', content: CHAT_SYSTEM_PROMPT },
+            ...newMessages.map(m => ({ role: m.role, content: m.content })),
+          ],
         }),
       });
 
       if (!res.ok) {
-        throw new Error(`Groq error: ${res.status} ${res.statusText}`);
+        throw new Error(await getGroqErrorMessage(res));
       }
 
       const data = await res.json();
@@ -54,7 +158,7 @@ export function ChatWidget() {
       setMessages([...newMessages, { role: 'assistant', content: reply }]);
     } catch (err) {
       console.error(err);
-      setError('Could not reach Groq. Check API key/network and retry.');
+      setError(err instanceof Error ? err.message : 'Could not reach Groq. Check API key/network and retry.');
       setMessages(newMessages);
     } finally {
       setLoading(false);
@@ -107,7 +211,7 @@ export function ChatWidget() {
                         : 'bg-blue/10 border border-blue/30 text-white'
                     }`}
                   >
-                    {m.content}
+                    {m.role === 'assistant' ? renderAssistantMessage(m.content) : m.content}
                   </div>
                 </div>
               ))}

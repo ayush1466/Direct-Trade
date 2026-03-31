@@ -1,93 +1,94 @@
 import {
-  Handshake,
-  ShieldCheck,
-  Package,
   BadgeDollarSign,
-  Truck,
+  BellRing,
+  Handshake,
   LineChart,
   MessagesSquare,
-  BellRing,
-} from 'lucide-react';
-import { useInView } from '../hooks/useInView';
-import { SectionHeader } from '../components/SectionHeader';
+  Package,
+  ShieldCheck,
+  Truck,
+} from 'lucide-react'
+import { useInView } from '../hooks/useInView'
+import { SectionHeader } from '../components/SectionHeader'
 
 const FEATURES = [
   {
     icon: Handshake,
-    title: 'Direct Brand Access',
-    desc: 'Skip every middleman. Order straight from manufacturers at factory pricing.',
+    title: 'Buy Direct From Brands',
+    desc: 'Retail stores can place orders without depending on too many middlemen.',
     accent: 'from-blue to-indigo-500',
   },
   {
     icon: ShieldCheck,
-    title: 'Verified Sellers',
-    desc: 'KYC, GST, and community-rated brands keep every listing trustworthy.',
-    accent: 'from-emerald to-green-400',
+    title: 'Verified Businesses',
+    desc: 'Business verification helps stores and brands trade with more trust.',
+    accent: 'from-emerald to-green-500',
   },
   {
     icon: Package,
-    title: 'Low Minimum Orders',
-    desc: 'MOQs designed for small retailers — start lean without blocked cashflow.',
+    title: 'Lower Order Lock-In',
+    desc: 'Stores can test products in smaller quantities instead of tying up too much cash.',
     accent: 'from-violet to-fuchsia-500',
   },
   {
     icon: BadgeDollarSign,
-    title: 'Live Wholesale Pricing',
-    desc: 'Real-time price updates with no surprise markups or hidden fees.',
+    title: 'Clear Pricing',
+    desc: 'See price, minimum order quantity, and order value before you confirm.',
     accent: 'from-amber-400 to-orange-500',
   },
   {
     icon: Truck,
-    title: 'Integrated Delivery',
-    desc: 'Track last-mile delivery partners from warehouse to doorstep.',
-    accent: 'from-cyan to-sky-400',
+    title: 'Track Every Order',
+    desc: 'Follow approvals, dispatch, and delivery status from one screen.',
+    accent: 'from-cyan to-sky-500',
   },
   {
     icon: LineChart,
-    title: 'Margin Analytics',
-    desc: 'See exactly what you save versus distributors, month over month.',
-    accent: 'from-rose-400 to-crimson',
+    title: 'Know Your Margins',
+    desc: 'Stores see savings while brands see product demand and account performance.',
+    accent: 'from-rose-400 to-pink-500',
   },
   {
     icon: MessagesSquare,
-    title: 'Direct Brand Chat',
-    desc: 'Talk to brand managers, negotiate terms, and build long-term relationships.',
+    title: 'Talk Directly',
+    desc: 'Stores and brands can coordinate faster instead of relying only on offline calls.',
     accent: 'from-blue to-cyan',
   },
   {
     icon: BellRing,
-    title: 'Smart Restock Alerts',
-    desc: 'Forecasting that pings you before your bestsellers run low.',
-    accent: 'from-violet to-indigo-500',
+    title: 'Restock and Manage Catalogs',
+    desc: 'Stores get reorder support while brands manage listings, pricing, and availability.',
+    accent: 'from-indigo-500 to-violet-500',
   },
-];
+]
 
 function FeatureCard({ feature, index, visible }) {
-  const Icon = feature.icon;
+  const Icon = feature.icon
+
   return (
     <div
-      className={`relative rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)] fade-up delay-${(index % 4) + 1} ${
+      className={`rounded-[26px] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(15,23,42,0.1)] fade-up delay-${(index % 4) + 1} ${
         visible ? 'visible' : ''
       }`}
     >
       <div
-        className={`mb-5 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${feature.accent} text-white shadow-[0_15px_40px_rgba(0,0,0,0.25)]`}
+        className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.accent} text-white shadow-[0_14px_34px_rgba(59,130,246,0.22)]`}
       >
         <Icon size={22} />
       </div>
-      <h3 className="font-syne font-bold text-[1.05rem] text-white mb-2">{feature.title}</h3>
-      <p className="text-white/55 text-sm leading-[1.75]">{feature.desc}</p>
+      <h3 className="mb-2 font-syne text-[1.05rem] font-bold text-slate-900">{feature.title}</h3>
+      <p className="text-sm leading-7 text-slate-600">{feature.desc}</p>
     </div>
-  );
+  )
 }
 
 export function Features() {
-  const [ref, visible] = useInView();
+  const [ref, visible] = useInView()
 
   return (
     <section
       id="features"
-      className="relative py-28 px-[5%] overflow-hidden bg-[#080c14]"
+      className="relative overflow-hidden px-[5%] py-28"
       ref={ref}
     >
       <div
@@ -97,29 +98,29 @@ export function Features() {
           height: 720,
           right: '-200px',
           top: '-80px',
-          background: 'radial-gradient(circle, rgba(59,140,248,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)',
         }}
       />
 
-      <div className="relative z-10 max-w-[1180px] mx-auto">
+      <div className="relative z-10 mx-auto max-w-[1180px]">
         <div className={`fade-up ${visible ? 'visible' : ''}`}>
           <SectionHeader
-            tag="Features"
+            tag="What You Get"
             title={
               <>
-                Everything You Need to <span className="text-blue">Source Smarter</span>
+                Useful Tools for <span className="text-blue">Daily Buying and Selling</span>
               </>
             }
-            subtitle="Built for the realities of running a small retail shop — not enterprise procurement."
+            subtitle="DirectTrade is built to help Indian stores buy better and help brands manage direct store demand without confusion."
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
-          {FEATURES.map((f, i) => (
-            <FeatureCard key={f.title} feature={f} index={i} visible={visible} />
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((feature, i) => (
+            <FeatureCard key={feature.title} feature={feature} index={i} visible={visible} />
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

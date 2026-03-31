@@ -1,3 +1,4 @@
+import { DashboardPage } from './pages/DashboardPage'
 import { Navbar }       from './sections/Navbar'
 import { Hero }         from './sections/Hero'
 import { BrandTicker }  from './sections/BrandTicker'
@@ -12,6 +13,10 @@ import { Footer }       from './sections/Footer'
 import { ChatWidget }   from './components/ChatWidget'
 
 export default function App() {
+  if (window.location.pathname.startsWith('/dashboard')) {
+    return <DashboardPage />
+  }
+
   return (
     <>
       <Navbar />

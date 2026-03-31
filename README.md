@@ -6,7 +6,7 @@ DirectTrade is a responsive React landing page for a B2B commerce platform that 
 
 - A modern one-page marketing site for the DirectTrade product
 - Product storytelling sections for problem, features, audience, testimonials, and CTA
-- A retailer demo dashboard with sample metrics and order data
+- Role-based retailer and brand dashboards behind Supabase authentication
 - A waitlist form that stores submissions in Supabase
 - A chat widget for answering product, pricing, and onboarding questions
 - A demo-friendly fallback mode when Supabase is not configured
@@ -81,13 +81,13 @@ npm run lint
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL` | Optional | Enables real waitlist submissions |
-| `VITE_SUPABASE_ANON_KEY` | Optional | Enables real waitlist submissions |
+| `VITE_SUPABASE_URL` | Optional | Enables real waitlist submissions and dashboard auth |
+| `VITE_SUPABASE_ANON_KEY` | Optional | Enables real waitlist submissions and dashboard auth |
 | `VITE_GROQ_API_KEY` | Optional | Enables the AI chat widget |
 
 ### Current fallback behavior
 
-- If Supabase variables are missing, the CTA form runs in demo mode and shows a success state without storing data.
+- If Supabase variables are missing, the CTA form runs in demo mode and dashboard auth uses a local mock session.
 - If the Groq key is missing, the website still loads, but the chat widget will show a missing key error.
 
 ## Supabase setup
@@ -113,6 +113,20 @@ create policy "Allow anon insert"
 
 Then copy your project URL and anon key from `Project Settings -> API` into `.env`.
 
+## Supabase auth setup
+
+To enable sign-in for `/dashboard`:
+
+1. Open `Authentication -> Providers -> Email` in Supabase.
+2. Enable the Email provider.
+3. Turn on email/password sign-in.
+4. Optional for faster testing: disable email confirmation, or keep it enabled and verify users before sign-in.
+
+The dashboard stores these values in Supabase Auth user metadata:
+
+- `store_name`
+- `role` (`retailer` or `brand`)
+
 ## Deployment
 
 This project can be deployed to platforms like Vercel or Netlify.
@@ -133,4 +147,3 @@ If you want to ship the chat widget publicly, move the Groq request to a backend
 - Shows exactly how to run it locally
 - Documents the required environment variables
 - Includes deployment-ready notes for reviewers and recruiters
-
