@@ -8,42 +8,42 @@ const TESTIMONIALS = [
     highlight: 'understand pricing faster',
     name: 'Store Owner Use Case',
     role: 'Sample outcome for a kirana or general store',
-    grad: 'from-blue to-indigo-500',
+    grad: 'from-blue-500 to-indigo-600',
   },
   {
     text: 'Lower order quantities make it easier for a smaller retailer to test new products without blocking too much cash.',
     highlight: 'test new products',
     name: 'Retail Buying Flexibility',
     role: 'Sample outcome for an independent retailer',
-    grad: 'from-violet to-fuchsia-500',
+    grad: 'from-violet-400 to-fuchsia-500',
   },
   {
     text: 'A brand can reach more stores directly instead of depending only on offline distributor relationships.',
     highlight: 'reach more stores directly',
     name: 'Brand Growth Use Case',
     role: 'Sample outcome for a consumer goods brand',
-    grad: 'from-emerald to-teal-500',
+    grad: 'from-emerald-400 to-teal-500',
   },
   {
     text: 'Real-time order visibility helps store teams restock faster and reduces confusion around delivery timing.',
     highlight: 'restock faster',
     name: 'Faster Restocking',
     role: 'Sample outcome for a pharmacy or grocery store',
-    grad: 'from-amber-400 to-orange-500',
+    grad: 'from-amber-300 to-orange-500',
   },
   {
     text: 'Simple savings insights can show where profit is being lost and where direct buying improves the business.',
     highlight: 'where direct buying improves the business',
     name: 'Profit Visibility',
     role: 'Sample outcome for a store manager',
-    grad: 'from-rose-400 to-pink-500',
+    grad: 'from-blue-500 to-cyan-500',
   },
   {
     text: 'Brands get a clearer view of which products are moving well by store and by area.',
     highlight: 'clearer view of which products are moving well',
     name: 'Demand Insights',
     role: 'Sample outcome for a brand team',
-    grad: 'from-cyan to-sky-500',
+    grad: 'from-cyan-400 to-sky-500',
   },
 ]
 
@@ -52,31 +52,31 @@ function TestimonialCard({ t, index, visible }) {
 
   return (
     <div
-      className={`relative rounded-[26px] border border-slate-200 bg-white p-7 shadow-[0_20px_55px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(15,23,42,0.1)] fade-up delay-${(index % 3) + 1} ${
+      className={`relative rounded-[26px] border border-[#d5dfec] bg-white p-7 shadow-[0_20px_55px_rgba(17,45,78,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(17,45,78,0.1)] fade-up delay-${(index % 3) + 1} ${
         visible ? 'visible' : ''
       }`}
     >
       <div className={`absolute -left-px top-7 h-10 w-0.5 bg-gradient-to-b ${t.grad}`} />
       <div className="mb-4 flex items-center gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500">
+        <div className="grid h-10 w-10 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
           <Quote size={18} />
         </div>
-        <div className="text-xs uppercase tracking-[0.15em] text-slate-500">Sample outcome</div>
+        <div className="text-xs uppercase tracking-[0.15em] text-[#607593]">Sample outcome</div>
       </div>
 
-      <p className="mb-5 text-sm leading-8 text-slate-600">
+      <p className="mb-5 text-sm leading-8 text-[#5a708d]">
         {first}
-        <span className="font-semibold text-slate-900"> {t.highlight} </span>
+        <span className="font-semibold text-navy"> {t.highlight} </span>
         {rest.join(t.highlight)}
       </p>
 
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-slate-900">{t.name}</p>
-          <p className="text-xs text-slate-500">{t.role}</p>
+          <p className="text-sm font-semibold text-navy">{t.name}</p>
+          <p className="text-xs text-[#607593]">{t.role}</p>
         </div>
         <div
-          className={`rounded-full bg-gradient-to-r px-3 py-1 text-xs font-semibold text-white ${t.grad} shadow-[0_10px_26px_rgba(59,130,246,0.18)]`}
+          className={`rounded-full bg-gradient-to-r px-3 py-1 text-xs font-semibold text-white ${t.grad} shadow-[0_10px_26px_rgba(59,130,246,0.2)]`}
         >
           Use case
         </div>

@@ -33,7 +33,7 @@ async function getGroqErrorMessage(res) {
 function renderInline(text) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+      return <strong key={index} className="font-semibold text-navy">{part.slice(2, -2)}</strong>;
     }
 
     return <span key={index}>{part}</span>;
@@ -53,7 +53,7 @@ function renderAssistantMessage(content) {
 
     if (/^#{1,3}\s+/.test(line)) {
       blocks.push(
-        <p key={`heading-${i}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-blue/80">
+        <p key={`heading-${i}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-blue/90">
           {renderInline(line.replace(/^#{1,3}\s+/, ''))}
         </p>,
       );
@@ -68,7 +68,7 @@ function renderAssistantMessage(content) {
       }
 
       blocks.push(
-        <ul key={`ul-${i}`} className="space-y-2 pl-5 list-disc marker:text-blue/80">
+        <ul key={`ul-${i}`} className="space-y-2 pl-5 list-disc marker:text-blue/90">
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{renderInline(item)}</li>
           ))}
@@ -85,7 +85,7 @@ function renderAssistantMessage(content) {
       }
 
       blocks.push(
-        <ol key={`ol-${i}`} className="space-y-2 pl-5 list-decimal marker:text-blue/80">
+        <ol key={`ol-${i}`} className="space-y-2 pl-5 list-decimal marker:text-blue/90">
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{renderInline(item)}</li>
           ))}
@@ -95,7 +95,7 @@ function renderAssistantMessage(content) {
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="leading-6 text-white/95">
+      <p key={`p-${i}`} className="leading-6 text-[#294567]">
         {renderInline(line)}
       </p>,
     );
@@ -172,7 +172,7 @@ export function ChatWidget() {
         className="
           fixed bottom-6 right-6 z-50 inline-flex items-center gap-2
           px-4 py-3 rounded-full bg-blue text-white font-semibold
-          shadow-[0_15px_45px_rgba(59,140,248,0.35)]
+          shadow-[0_15px_45px_rgba(63,114,175,0.32)]
           hover:-translate-y-0.5 transition-all duration-200
         "
       >
@@ -187,13 +187,13 @@ export function ChatWidget() {
             onClick={() => setOpen(false)}
             aria-hidden
           />
-          <div className="relative w-full max-w-lg bg-[#0d1220] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
+          <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#d3ddec] bg-paper shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#d9e2ee] bg-white px-5 py-4">
               <div>
-                <p className="text-white font-semibold">Ask about DirectTrade</p>
-                <p className="text-white/50 text-xs">Powered by Groq (LLama 3)</p>
+                <p className="font-semibold text-navy">Ask about DirectTrade</p>
+                <p className="text-xs text-[#5f7491]">Powered by Groq (LLama 3)</p>
               </div>
-              <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white">
+              <button onClick={() => setOpen(false)} className="text-[#607593] hover:text-navy">
                 <X size={18} />
               </button>
             </div>
@@ -201,33 +201,33 @@ export function ChatWidget() {
             <div className="max-h-[360px] overflow-y-auto px-5 py-4 space-y-3">
               {messages.map((m, i) => (
                 <div key={i} className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-white/40">
+                  <p className="text-[11px] uppercase tracking-[0.12em] text-[#7b90ab]">
                     {m.role === 'assistant' ? 'DirectTrade AI' : 'You'}
                   </p>
                   <div
                     className={`rounded-xl p-3 text-sm leading-relaxed ${
                       m.role === 'assistant'
-                        ? 'bg-white/[0.04] border border-white/[0.06] text-white'
-                        : 'bg-blue/10 border border-blue/30 text-white'
+                        ? 'border border-[#d8e1ee] bg-white text-[#294567]'
+                        : 'border border-blue/20 bg-mist/65 text-navy'
                     }`}
                   >
                     {m.role === 'assistant' ? renderAssistantMessage(m.content) : m.content}
                   </div>
                 </div>
               ))}
-              {loading && <p className="text-white/50 text-sm">Thinking...</p>}
+              {loading && <p className="text-sm text-[#607593]">Thinking...</p>}
               {error && <p className="text-crimson text-sm">{error}</p>}
             </div>
 
-            <form onSubmit={sendMessage} className="flex items-center gap-3 px-5 py-4 border-t border-white/8 bg-[#0b101d]">
+            <form onSubmit={sendMessage} className="flex items-center gap-3 border-t border-[#d9e2ee] bg-white px-5 py-4">
               <input
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 placeholder="Ask about pricing, onboarding, delivery SLAs..."
                 className="
-                  flex-1 px-4 py-3 rounded-xl text-sm text-white
-                  bg-white/[0.06] border border-white/[0.12]
-                  focus:outline-none focus:border-blue/60 focus:bg-blue/[0.06]
+                  flex-1 rounded-xl border border-[#d5dfec] bg-[#f3f6fb] px-4 py-3 text-sm text-navy
+                  placeholder:text-[#7d8faa]
+                  focus:border-blue/60 focus:bg-white focus:outline-none
                   transition-all
                 "
               />

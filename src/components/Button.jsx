@@ -14,23 +14,23 @@ export function Button({
   const variants = {
     primary: `
       ${base} px-6 py-3 text-[0.95rem]
-      bg-gradient-to-br from-blue via-[#2563eb] to-[#1d4ed8]
+      bg-gradient-to-br from-blue via-[#4c7bb3] to-navy
       text-white shadow-[0_15px_45px_rgba(37,99,235,0.2)]
-      hover:translate-y-[-1px] hover:shadow-[0_18px_55px_rgba(37,99,235,0.26)]
+      hover:translate-y-[-1px] hover:shadow-[0_18px_55px_rgba(17,45,78,0.24)]
       active:translate-y-0
       focus-visible:ring-blue/60
       before:absolute before:inset-0 before:bg-white/10 before:opacity-0 before:rounded-xl before:transition-opacity hover:before:opacity-100
     `,
     secondary: `
       ${base} px-6 py-3 text-[0.95rem]
-      bg-white text-slate-800 border border-slate-200
-      hover:border-blue/30 hover:bg-blue-50
+      bg-mist/60 text-navy border border-[#c6d1e2]
+      hover:border-blue/40 hover:bg-[#eef3f9]
       focus-visible:ring-blue/25
     `,
     ghost: `
       ${base} px-4 py-2.5 text-sm
-      text-blue border border-blue/20 bg-white/70
-      hover:bg-blue-50 hover:border-blue/40
+      text-blue border border-blue/20 bg-paper/85
+      hover:bg-mist/70 hover:border-blue/40
       focus-visible:ring-blue/40
     `,
   }

@@ -4,29 +4,33 @@
 @tailwind utilities;
 
 :root {
-  --blue-glow: rgba(59, 140, 248, 0.18);
-  --violet-glow: rgba(139, 92, 246, 0.14);
+  --paper: #f9f7f7;
+  --mist: #dbe2ef;
+  --brand-blue: #3f72af;
+  --navy: #112d4e;
+  --blue-glow: rgba(63, 114, 175, 0.22);
+  --violet-glow: rgba(17, 45, 78, 0.12);
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: linear-gradient(180deg, #fffdf9 0%, #f7f3eb 55%, #f2ede5 100%);
-  color: #142033;
+  background: linear-gradient(180deg, var(--paper) 0%, #f3f6fb 55%, var(--mist) 100%);
+  color: var(--navy);
   font-family: 'Manrope', sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #efe7db; }
-::-webkit-scrollbar-thumb { background: #a9bdd9; border-radius: 9999px; }
+::-webkit-scrollbar-track { background: #edf1f7; }
+::-webkit-scrollbar-thumb { background: #93a9c8; border-radius: 9999px; }
 
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 9999;
   opacity: 0.2;
@@ -36,8 +40,8 @@ body::before {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(59, 140, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 140, 248, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(63, 114, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 114, 175, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 18%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 18%, transparent 100%);
@@ -63,8 +67,8 @@ body::before {
 .fade-up.delay-5 { transition-delay: 0.5s; }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(249, 247, 247, 0.88);
+  border: 1px solid rgba(219, 226, 239, 0.95);
   backdrop-filter: blur(20px);
   border-radius: 16px;
   position: relative;
@@ -76,12 +80,12 @@ body::before {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(63, 114, 175, 0.22), transparent);
 }
 .glass-card:hover {
-  border-color: rgba(59, 140, 248, 0.28);
+  border-color: rgba(63, 114, 175, 0.32);
   transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08), 0 0 40px rgba(59, 140, 248, 0.06);
+  box-shadow: 0 20px 60px rgba(17, 45, 78, 0.08), 0 0 40px rgba(63, 114, 175, 0.08);
 }
 
 .section-tag {
@@ -89,19 +93,19 @@ body::before {
   align-items: center;
   gap: 8px;
   padding: 5px 14px;
-  background: rgba(59, 140, 248, 0.08);
-  border: 1px solid rgba(59, 140, 248, 0.18);
+  background: rgba(219, 226, 239, 0.6);
+  border: 1px solid rgba(63, 114, 175, 0.16);
   border-radius: 50px;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #2563eb;
+  color: var(--brand-blue);
   margin-bottom: 1.25rem;
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #2563eb 0%, #0891b2 55%, #0f766e 100%);
+  background: linear-gradient(135deg, var(--brand-blue) 0%, #567fb6 45%, var(--navy) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -119,11 +123,11 @@ body::before {
 }
 
 .btn-glow {
-  box-shadow: 0 0 20px var(--blue-glow), 0 4px 15px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 0 20px var(--blue-glow), 0 4px 15px rgba(17, 45, 78, 0.08);
   transition: all 0.25s ease;
 }
 .btn-glow:hover {
-  box-shadow: 0 0 34px var(--blue-glow), 0 8px 25px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 34px var(--blue-glow), 0 8px 25px rgba(17, 45, 78, 0.12);
   transform: translateY(-2px);
 }
 .btn-glow:active { transform: translateY(0); }

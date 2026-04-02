@@ -23,12 +23,12 @@ export function Navbar() {
       className={`
         fixed top-0 left-0 right-0 z-50 px-[5%] h-[72px]
         flex items-center justify-between
-        border-b border-slate-200/80
+        border-b border-[#d7dfeb]
         transition-all duration-300
-        ${scrolled ? 'bg-white/92 backdrop-blur-2xl shadow-[0_8px_40px_rgba(15,23,42,0.08)]' : 'bg-white/78 backdrop-blur-xl'}
+        ${scrolled ? 'bg-paper/92 backdrop-blur-2xl shadow-[0_8px_40px_rgba(17,45,78,0.08)]' : 'bg-paper/80 backdrop-blur-xl'}
       `}
     >
-      <a href="#" className="font-syne font-extrabold text-[1.3rem] tracking-tight text-slate-900">
+      <a href="#" className="font-syne text-[1.3rem] font-extrabold tracking-tight text-navy">
         Direct<span className="text-blue">Trade</span>
       </a>
 
@@ -37,10 +37,10 @@ export function Navbar() {
           <a
             key={link.label}
             href={link.href}
-            className="relative text-slate-500 hover:text-slate-900 text-sm font-semibold tracking-tight transition-colors duration-200 group"
+            className="group relative text-sm font-semibold tracking-tight text-[#607593] transition-colors duration-200 hover:text-navy"
           >
             {link.label}
-            <span className="absolute left-0 -bottom-1 h-[2px] w-full scale-x-0 bg-gradient-to-r from-blue to-cyan rounded-full transition-transform duration-200 group-hover:scale-x-100" />
+            <span className="absolute left-0 -bottom-1 h-[2px] w-full scale-x-0 rounded-full bg-gradient-to-r from-blue to-navy transition-transform duration-200 group-hover:scale-x-100" />
           </a>
         ))}
       </div>
@@ -59,19 +59,19 @@ export function Navbar() {
         onClick={() => setMenuOpen((open) => !open)}
         aria-label="Toggle menu"
       >
-        <span className={`block w-6 h-0.5 bg-slate-700 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-        <span className={`block w-6 h-0.5 bg-slate-700 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-        <span className={`block w-6 h-0.5 bg-slate-700 transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+        <span className={`block h-0.5 w-6 bg-navy transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+        <span className={`block h-0.5 w-6 bg-navy transition-all ${menuOpen ? 'opacity-0' : ''}`} />
+        <span className={`block h-0.5 w-6 bg-navy transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
       </button>
 
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-white/98 backdrop-blur-2xl border-b border-slate-200 py-6 px-[5%] flex flex-col gap-4 md:hidden">
+        <div className="absolute top-full left-0 right-0 flex flex-col gap-4 border-b border-[#d7dfeb] bg-paper/98 px-[5%] py-6 backdrop-blur-2xl md:hidden">
           {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-slate-600 hover:text-slate-900 font-medium py-1"
+              className="py-1 font-medium text-[#607593] hover:text-navy"
             >
               {link.label}
             </a>

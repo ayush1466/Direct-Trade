@@ -16,49 +16,49 @@ const FEATURES = [
     icon: Handshake,
     title: 'Buy Direct From Brands',
     desc: 'Retail stores can place orders without depending on too many middlemen.',
-    accent: 'from-blue to-indigo-500',
+    accent: 'from-blue-500 to-indigo-600',
   },
   {
     icon: ShieldCheck,
     title: 'Verified Businesses',
     desc: 'Business verification helps stores and brands trade with more trust.',
-    accent: 'from-emerald to-green-500',
+    accent: 'from-emerald-400 to-emerald-600',
   },
   {
     icon: Package,
     title: 'Lower Order Lock-In',
     desc: 'Stores can test products in smaller quantities instead of tying up too much cash.',
-    accent: 'from-violet to-fuchsia-500',
+    accent: 'from-violet-400 to-violet-600',
   },
   {
     icon: BadgeDollarSign,
     title: 'Clear Pricing',
     desc: 'See price, minimum order quantity, and order value before you confirm.',
-    accent: 'from-amber-400 to-orange-500',
+    accent: 'from-amber-300 to-orange-500',
   },
   {
     icon: Truck,
     title: 'Track Every Order',
     desc: 'Follow approvals, dispatch, and delivery status from one screen.',
-    accent: 'from-cyan to-sky-500',
+    accent: 'from-cyan-400 to-sky-500',
   },
   {
     icon: LineChart,
     title: 'Know Your Margins',
     desc: 'Stores see savings while brands see product demand and account performance.',
-    accent: 'from-rose-400 to-pink-500',
+    accent: 'from-emerald-400 to-teal-500',
   },
   {
     icon: MessagesSquare,
     title: 'Talk Directly',
     desc: 'Stores and brands can coordinate faster instead of relying only on offline calls.',
-    accent: 'from-blue to-cyan',
+    accent: 'from-blue-500 to-cyan-500',
   },
   {
     icon: BellRing,
     title: 'Restock and Manage Catalogs',
     desc: 'Stores get reorder support while brands manage listings, pricing, and availability.',
-    accent: 'from-indigo-500 to-violet-500',
+    accent: 'from-fuchsia-400 to-indigo-600',
   },
 ]
 
@@ -67,17 +67,17 @@ function FeatureCard({ feature, index, visible }) {
 
   return (
     <div
-      className={`rounded-[26px] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(15,23,42,0.1)] fade-up delay-${(index % 4) + 1} ${
+      className={`rounded-[26px] border border-[#d5dfec] bg-white p-6 shadow-[0_20px_55px_rgba(17,45,78,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_65px_rgba(17,45,78,0.1)] fade-up delay-${(index % 4) + 1} ${
         visible ? 'visible' : ''
       }`}
     >
       <div
-        className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.accent} text-white shadow-[0_14px_34px_rgba(59,130,246,0.22)]`}
+        className={`mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-gradient-to-br ${feature.accent} text-white shadow-[0_16px_36px_rgba(59,130,246,0.22)]`}
       >
-        <Icon size={22} />
+        <Icon size={23} />
       </div>
-      <h3 className="mb-2 font-syne text-[1.05rem] font-bold text-slate-900">{feature.title}</h3>
-      <p className="text-sm leading-7 text-slate-600">{feature.desc}</p>
+      <h3 className="mb-2 font-syne text-[1.05rem] font-bold text-navy">{feature.title}</h3>
+      <p className="text-sm leading-7 text-[#5a708d]">{feature.desc}</p>
     </div>
   )
 }

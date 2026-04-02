@@ -13,13 +13,13 @@ const STEPS = [
     icon: Search,
     title: 'Find Products or Retail Demand',
     desc: 'Stores browse daily-use products from verified brands, while brands see which stores are ready to buy.',
-    accent: 'from-cyan to-sky-500',
+    accent: 'from-[#60a5fa] to-[#3b82f6]',
   },
   {
     icon: PackageCheck,
     title: 'Order, Confirm, and Track',
     desc: 'Place orders, approve requests, follow delivery progress, and keep everything visible in one place.',
-    accent: 'from-emerald to-teal-500',
+    accent: 'from-[#93c5fd] to-[#6366f1]',
   },
 ]
 
@@ -28,24 +28,24 @@ function StepCard({ step, index, visible }) {
 
   return (
     <div
-      className={`rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_22px_60px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.12)] fade-up delay-${index + 1} ${
+      className={`rounded-[28px] border border-[#d5dfec] bg-white p-8 shadow-[0_22px_60px_rgba(17,45,78,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(17,45,78,0.12)] fade-up delay-${index + 1} ${
         visible ? 'visible' : ''
       }`}
     >
       <div className="mb-6 flex items-center justify-between">
         <div
-          className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${step.accent} text-white shadow-[0_16px_36px_rgba(59,130,246,0.22)]`}
+          className={`grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br ${step.accent} text-white shadow-[0_18px_38px_rgba(59,130,246,0.22)]`}
         >
-          <Icon size={22} />
+          <Icon size={24} />
         </div>
-        <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-semibold text-slate-500">
+        <span className="rounded-full border border-[#d5dfec] bg-mist/60 px-3 py-1 text-sm font-semibold text-[#607593]">
           Step {index + 1}
         </span>
       </div>
-      <h3 className="mb-3 font-syne text-xl font-bold text-slate-900">{step.title}</h3>
-      <p className="text-sm leading-7 text-slate-600">{step.desc}</p>
+      <h3 className="mb-3 font-syne text-xl font-bold text-navy">{step.title}</h3>
+      <p className="text-sm leading-7 text-[#5a708d]">{step.desc}</p>
 
-      <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+      <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-[#e8eef7]">
         <div className={`h-full bg-gradient-to-r ${step.accent}`} style={{ width: `${(index + 1) * 33.33}%` }} />
       </div>
     </div>
@@ -68,7 +68,7 @@ export function HowItWorks() {
           height: 620,
           left: '-160px',
           bottom: '-180px',
-          background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(63,114,175,0.12) 0%, transparent 70%)',
         }}
       />
 
@@ -93,8 +93,8 @@ export function HowItWorks() {
         </div>
 
         <div className={`mt-10 flex justify-center fade-up delay-4 ${visible ? 'visible' : ''}`}>
-          <div className="inline-flex items-center gap-3 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-medium text-emerald-700 shadow-[0_16px_36px_rgba(16,185,129,0.12)]">
-            <span className="pulse-dot h-2 w-2 rounded-full bg-emerald" />
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#cad6e6] bg-mist/65 px-5 py-2.5 text-sm font-medium text-navy shadow-[0_16px_36px_rgba(17,45,78,0.08)]">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-blue" />
             Stores buy with more clarity, and brands sell with more control.
           </div>
         </div>

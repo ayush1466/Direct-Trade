@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
@@ -11,11 +13,26 @@ export default {
         bg:      '#080c14',
         bg2:     '#0d1220',
         bg3:     '#111827',
-        blue:    '#3b8cf8',
-        violet:  '#8b5cf6',
-        cyan:    '#06b6d4',
+        paper:   '#F9F7F7',
+        mist:    '#DBE2EF',
+        blue:    {
+          ...colors.blue,
+          DEFAULT: '#3F72AF',
+        },
+        navy:    '#112D4E',
+        violet:  {
+          ...colors.violet,
+          DEFAULT: '#8b5cf6',
+        },
+        cyan:    {
+          ...colors.cyan,
+          DEFAULT: '#06b6d4',
+        },
         gold:    '#f59e0b',
-        emerald: '#10b981',
+        emerald: {
+          ...colors.emerald,
+          DEFAULT: '#10b981',
+        },
         crimson: '#ef4444',
       },
       animation: {
@@ -48,10 +65,10 @@ export default {
         },
       },
       boxShadow: {
-        'blue-glow':   '0 0 40px rgba(59,140,248,0.4)',
+        'blue-glow':   '0 0 40px rgba(63,114,175,0.35)',
         'violet-glow': '0 0 40px rgba(139,92,246,0.4)',
         'cyan-glow':   '0 0 40px rgba(6,182,212,0.4)',
-        'dashboard':   '0 40px 100px rgba(0,0,0,0.5), 0 0 60px rgba(59,140,248,0.12)',
+        'dashboard':   '0 40px 100px rgba(17,45,78,0.18), 0 0 60px rgba(63,114,175,0.12)',
       },
     },
   },

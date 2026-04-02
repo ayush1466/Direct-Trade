@@ -69,7 +69,7 @@ export function CTA() {
           left: '50%',
           top: '50%',
           transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(ellipse, rgba(59,130,246,0.14) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(63,114,175,0.14) 0%, transparent 70%)',
         }}
       />
       <div
@@ -79,11 +79,11 @@ export function CTA() {
           height: 400,
           right: '-80px',
           bottom: '0',
-          background: 'radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(17,45,78,0.08) 0%, transparent 70%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[720px] rounded-[34px] border border-slate-200 bg-white/90 px-6 py-12 shadow-[0_32px_90px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-10">
+      <div className="relative z-10 mx-auto max-w-[720px] rounded-[34px] border border-[#d5dfec] bg-white/92 px-6 py-12 shadow-[0_32px_90px_rgba(17,45,78,0.08)] backdrop-blur-xl sm:px-10">
         <div className={`fade-up ${visible ? 'visible' : ''}`}>
           <div className="section-tag mx-auto mb-5 w-fit">Early Access</div>
 
@@ -113,10 +113,10 @@ export function CTA() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="
-                min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900
-                placeholder:text-slate-400
+                min-w-0 flex-1 rounded-xl border border-[#d5dfec] bg-[#f3f6fb] px-5 py-3.5 text-sm text-navy
+                placeholder:text-[#7d8faa]
                 transition-all duration-200
-                focus:border-blue/50 focus:bg-white focus:outline-none focus:shadow-[0_0_0_4px_rgba(59,130,246,0.12)]
+                focus:border-blue/50 focus:bg-white focus:outline-none focus:shadow-[0_0_0_4px_rgba(63,114,175,0.12)]
               "
             />
 
@@ -124,7 +124,7 @@ export function CTA() {
               value={role}
               onChange={(e) => setRole(e.target.value)}
               className="
-                cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-700
+                cursor-pointer appearance-none rounded-xl border border-[#d5dfec] bg-[#f3f6fb] px-4 py-3.5 text-sm text-[#294567]
                 transition-all duration-200 focus:border-blue/50 focus:outline-none
               "
             >
@@ -142,11 +142,11 @@ export function CTA() {
             </Button>
           </form>
         ) : (
-          <div className={`mt-10 space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-5 font-semibold text-emerald-700 fade-up ${visible ? 'visible' : ''}`}>
+          <div className={`mt-10 space-y-3 rounded-2xl border border-[#cbd7e7] bg-mist/70 px-6 py-5 font-semibold text-navy fade-up ${visible ? 'visible' : ''}`}>
             <p>You are on the list. We will share your private access link shortly.</p>
             <a
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald px-4 py-2 font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2 font-semibold text-white"
             >
               Open Interactive Demo Dashboard
             </a>
@@ -157,18 +157,18 @@ export function CTA() {
           <p className="mt-3 text-sm text-crimson">{errMsg}</p>
         )}
 
-        <p className={`mt-4 text-xs text-slate-500 fade-up delay-2 ${visible ? 'visible' : ''}`}>
+        <p className={`mt-4 text-xs text-[#5f7491] fade-up delay-2 ${visible ? 'visible' : ''}`}>
           No credit card required. No spam. Unsubscribe anytime.
         </p>
 
         <div className={`mt-10 flex flex-wrap items-center justify-center gap-6 fade-up delay-3 ${visible ? 'visible' : ''}`}>
           {TRUST_ITEMS.map((item, i) => (
-            <span key={i} className="text-xs font-medium text-slate-500">{item}</span>
+            <span key={i} className="text-xs font-medium text-[#5f7491]">{item}</span>
           ))}
         </div>
 
         {isDemoMode && (
-          <p className="mt-6 text-[0.7rem] text-slate-400">
+          <p className="mt-6 text-[0.7rem] text-[#7e91ac]">
             Demo mode - add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable real signup data.
           </p>
         )}
